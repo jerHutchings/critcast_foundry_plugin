@@ -1,0 +1,17 @@
+{
+  "name": "critcast-foundry-plugin",
+  "title": "CritCast Foundry Plugin",
+  "description": "Automatically send dice rolls from Foundry VTT to CritCast for analytics and sharing.",
+  "version": "1.0.0",
+  "author": "jerHutchings",
+  "minimumCoreVersion": "0.7.0",
+  "compatibleCoreVersion": "11",
+  "scripts": ["critcast.js"],
+  "esmodules": [],
+  "styles": [],
+  "packs": [],
+  "url": "https://github.com/jerHutchings/critcast_client_sample",
+  "manifest": "module.json",
+  "readme": "README.md",
+  "license": "LICENSE"
+}

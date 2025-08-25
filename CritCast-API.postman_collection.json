@@ -1,0 +1,629 @@
+{
+  "info": {
+    "name": "CritCast API",
+    "description": "Dice Roll Analytics & Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.critcast.com/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "authToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "apiKey",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{authToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Health & Status",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            },
+            "description": "Check API health status with database connectivity"
+          },
+          "response": []
+        },
+        {
+          "name": "System Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["status"]
+            },
+            "description": "Get detailed system status information"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('authToken', response.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"testuser\",\n  \"email\": \"test@example.com\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "register"]
+            },
+            "description": "Register a new user account"
+          },
+          "response": []
+        },
+        {
+          "name": "Login User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('authToken', response.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            },
+            "description": "Login with email and password"
+          },
+          "response": []
+        },
+        {
+          "name": "Get User Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "profile"]
+            },
+            "description": "Get current user profile information"
+          },
+          "response": []
+        },
+        {
+          "name": "Create API Key",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('apiKey', response.key);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test API Key\",\n  \"description\": \"API key for testing purposes\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/api-key",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "api-key"]
+            },
+            "description": "Create a new API key for programmatic access"
+          },
+          "response": []
+        },
+        {
+          "name": "List API Keys",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/api-keys",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "api-keys"]
+            },
+            "description": "Get list of user's API keys"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dashboard/stats",
+              "host": ["{{baseUrl}}"],
+              "path": ["dashboard", "stats"]
+            },
+            "description": "Get dashboard statistics overview"
+          },
+          "response": []
+        },
+        {
+          "name": "Dashboard Activity",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dashboard/activity?limit=8",
+              "host": ["{{baseUrl}}"],
+              "path": ["dashboard", "activity"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "8",
+                  "description": "Number of recent activities to return"
+                }
+              ]
+            },
+            "description": "Get recent dashboard activity"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Tables",
+      "item": [
+        {
+          "name": "List Tables",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tables?page=1&limit=10&sortBy=createdAt&sortOrder=desc",
+              "host": ["{{baseUrl}}"],
+              "path": ["tables"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number"
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "description": "Items per page"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "createdAt",
+                  "description": "Field to sort by"
+                },
+                {
+                  "key": "sortOrder",
+                  "value": "desc",
+                  "description": "Sort order (asc/desc)"
+                }
+              ]
+            },
+            "description": "Get paginated list of tables"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Table by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tables/:tableId",
+              "host": ["{{baseUrl}}"],
+              "path": ["tables", ":tableId"],
+              "variable": [
+                {
+                  "key": "tableId",
+                  "value": "",
+                  "description": "Table ID"
+                }
+              ]
+            },
+            "description": "Get a specific table by its ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Table",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Campaign\",\n  \"description\": \"A test campaign for D&D\",\n  \"gameSystem\": \"D&D 5e\",\n  \"maxPlayers\": 6,\n  \"isActive\": true,\n  \"settings\": {\n    \"allowGuestRolls\": false,\n    \"publicStats\": true,\n    \"rollHistory\": true\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tables",
+              "host": ["{{baseUrl}}"],
+              "path": ["tables"]
+            },
+            "description": "Create a new table"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Table",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Campaign Name\",\n  \"description\": \"Updated description\",\n  \"gameSystem\": \"D&D 5e\",\n  \"maxPlayers\": 8,\n  \"isActive\": true,\n  \"settings\": {\n    \"allowGuestRolls\": true,\n    \"publicStats\": true,\n    \"rollHistory\": true\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tables/:tableId",
+              "host": ["{{baseUrl}}"],
+              "path": ["tables", ":tableId"],
+              "variable": [
+                {
+                  "key": "tableId",
+                  "value": "",
+                  "description": "Table ID to update"
+                }
+              ]
+            },
+            "description": "Update an existing table"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Table",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tables/:tableId",
+              "host": ["{{baseUrl}}"],
+              "path": ["tables", ":tableId"],
+              "variable": [
+                {
+                  "key": "tableId",
+                  "value": "",
+                  "description": "Table ID to delete"
+                }
+              ]
+            },
+            "description": "Delete a table"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Table Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tables/:tableId/stats?period=30d",
+              "host": ["{{baseUrl}}"],
+              "path": ["tables", ":tableId", "stats"],
+              "query": [
+                {
+                  "key": "period",
+                  "value": "30d",
+                  "description": "Time period for stats (7d, 30d, 90d)"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "tableId",
+                  "value": "",
+                  "description": "Table ID"
+                }
+              ]
+            },
+            "description": "Get statistics for a specific table"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Dice Rolls",
+      "item": [
+        {
+          "name": "Single Roll Ingest",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "description": "API Key for authentication"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tableId\": \"table-uuid-here\",\n  \"rollData\": {\n    \"dice\": \"1d20\",\n    \"result\": 15,\n    \"modifier\": 3,\n    \"total\": 18,\n    \"rollType\": \"attack\",\n    \"playerName\": \"John Doe\",\n    \"characterName\": \"Aragorn\",\n    \"metadata\": {\n      \"skill\": \"Athletics\",\n      \"advantage\": false,\n      \"disadvantage\": false\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ingest",
+              "host": ["{{baseUrl}}"],
+              "path": ["ingest"]
+            },
+            "description": "Ingest a single dice roll"
+          },
+          "response": []
+        },
+        {
+          "name": "Batch Roll Ingest",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "description": "API Key for authentication"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rolls\": [\n    {\n      \"rollId\": \"roll_001\",\n      \"tableId\": \"dragon_heist_session_1\",\n      \"userId\": \"player_john\",\n      \"notation\": \"1d20+5\",\n      \"dice\": [\n        {\n          \"sides\": 20,\n          \"value\": 15,\n          \"type\": \"standard\"\n        }\n      ],\n      \"modifiers\": [\n        {\n          \"type\": \"add\",\n          \"value\": 5,\n          \"source\": \"attribute_bonus\"\n        }\n      ],\n      \"total\": 20,\n      \"context\": {\n        \"rollType\": \"attack\",\n        \"character\": \"Rogue McSneaky\",\n        \"weapon\": \"Shortbow\"\n      },\n      \"source\": {\n        \"type\": \"vtt\",\n        \"vttName\": \"Roll20\",\n        \"version\": \"2.1.0\"\n      },\n      \"timestamp\": \"2025-08-12T23:14:10.554Z\"\n    },\n    {\n      \"rollId\": \"roll_002\",\n      \"tableId\": \"dragon_heist_session_1\",\n      \"userId\": \"player_jane\",\n      \"notation\": \"2d6+2\",\n      \"dice\": [\n        {\n          \"sides\": 6,\n          \"value\": 4,\n          \"type\": \"standard\"\n        },\n        {\n          \"sides\": 6,\n          \"value\": 6,\n          \"type\": \"standard\"\n        }\n      ],\n      \"modifiers\": [\n        {\n          \"type\": \"add\",\n          \"value\": 2,\n          \"source\": \"weapon_bonus\"\n        }\n      ],\n      \"total\": 12,\n      \"context\": {\n        \"rollType\": \"damage\",\n        \"character\": \"Fighter McGrim\",\n        \"weapon\": \"Greatsword\"\n      },\n      \"source\": {\n        \"type\": \"device\",\n        \"deviceId\": \"smart_dice_001\"\n      },\n      \"timestamp\": \"2025-08-12T23:14:15.789Z\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ingest/batch",
+              "host": ["{{baseUrl}}"],
+              "path": ["ingest", "batch"]
+            },
+            "description": "Ingest multiple dice rolls in a batch"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Rolls by Table",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rolls/:tableId?page=1&limit=50&sortBy=timestamp&sortOrder=desc&rollType=attack&playerName=John Doe",
+              "host": ["{{baseUrl}}"],
+              "path": ["rolls", ":tableId"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number"
+                },
+                {
+                  "key": "limit",
+                  "value": "50",
+                  "description": "Items per page"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "timestamp",
+                  "description": "Field to sort by"
+                },
+                {
+                  "key": "sortOrder",
+                  "value": "desc",
+                  "description": "Sort order (asc/desc)"
+                },
+                {
+                  "key": "rollType",
+                  "value": "attack",
+                  "description": "Filter by roll type",
+                  "disabled": true
+                },
+                {
+                  "key": "playerName",
+                  "value": "John Doe",
+                  "description": "Filter by player name",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "tableId",
+                  "value": "",
+                  "description": "Table ID"
+                }
+              ]
+            },
+            "description": "Get rolls for a specific table with optional filtering"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Roll by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/roll/:rollId",
+              "host": ["{{baseUrl}}"],
+              "path": ["roll", ":rollId"],
+              "variable": [
+                {
+                  "key": "rollId",
+                  "value": "",
+                  "description": "Roll ID"
+                }
+              ]
+            },
+            "description": "Get a specific roll by its ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Rolls from Public Table (No Auth)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/public/table/:tableId/rolls?page=1&limit=50&sortBy=timestamp&sortOrder=desc",
+              "host": ["{{baseUrl}}"],
+              "path": ["public", "table", ":tableId", "rolls"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number for pagination"
+                },
+                {
+                  "key": "limit",
+                  "value": "50",
+                  "description": "Number of rolls to return per page"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "timestamp",
+                  "description": "Field to sort by"
+                },
+                {
+                  "key": "sortOrder",
+                  "value": "desc",
+                  "description": "Sort order (asc or desc)"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "tableId",
+                  "value": "",
+                  "description": "Table ID"
+                }
+              ]
+            },
+            "description": "Get rolls from a public table without authentication"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auto-set bearer token if authToken variable is set",
+          "const authToken = pm.collectionVariables.get('authToken');",
+          "if (authToken) {",
+          "    pm.request.headers.add({",
+          "        key: 'Authorization',",
+          "        value: `Bearer ${authToken}`",
+          "    });",
+          "}"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Global test script",
+          "pm.test('Response time is less than 5000ms', function () {",
+          "    pm.expect(pm.response.responseTime).to.be.below(5000);",
+          "});",
+          "",
+          "pm.test('Response has valid JSON', function () {",
+          "    pm.response.to.have.jsonBody();",
+          "});"
+        ]
+      }
+    }
+  ]
+}
